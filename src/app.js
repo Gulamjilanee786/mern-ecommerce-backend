@@ -3,6 +3,7 @@ import { errorHandler } from "./middlewares/errorHandler.middleware.js";
 
 //* importing routes
 import authRoutes from "./routes/auth.routes.js";
+import userRoutes from "./routes/user.routes.js";
 
 //* express app instance
 const app = express();
@@ -21,6 +22,7 @@ app.get("/", (_, res) => {
 
 //* using routes
 app.use("/api/v1/auth", authRoutes);
+app.use("/api/v1/users", userRoutes);
 
 //* path not found
 app.use((req, _, next) => {
