@@ -10,7 +10,6 @@ const server = http.createServer(app);
 
 //* connect database
 connectDatabase(DB_URI);
-
 //* listen on port
 server.listen(PORT, () => {
   console.log(`server is running at http://localhost:${PORT}`);

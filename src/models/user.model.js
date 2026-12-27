@@ -11,6 +11,5 @@ const userSchema = new mongoose.Schema(
 );
 
 //* model
-
 const user = mongoose.model("user", userSchema);
 export default user;
