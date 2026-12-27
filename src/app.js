@@ -1,5 +1,6 @@
 import express from "express";
 import { errorHandler } from "./middlewares/errorHandler.middleware.js";
+
 //* importing routes
 import authRoutes from "./routes/auth.routes.js";
 
