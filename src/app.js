@@ -1,0 +1,37 @@
+import express from "express";
+import { errorHandler } from "./middlewares/errorHandler.middleware.js";
+
+//* importing routes
+import authRoutes from "./routes/auth.routes.js";
+
+//* express app instance
+const app = express();
+
+//* using middlewares
+app.use(express.json());
+
+//* ping route
+app.get("/", (_, res) => {
+  res.status(200).json({
+    message: "server is up & running",
+    data: null,
+    status: "success",
+  });
+});
+
+//* using routes
+app.use("/api/v1/auth", authRoutes);
+
+//* path not found
+app.use((req, _, next) => {
+  console.log("path not found");
+  const error = new Error(`can not ${req.method} on ${req.path}`);
+  error.statusCode = 404;
+  error.status = "fail";
+  next(error);
+});
+
+//* errorhandler
+app.use(errorHandler);
+
+export default app;
