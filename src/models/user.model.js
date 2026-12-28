@@ -5,29 +5,34 @@ import mongoose from "mongoose";
 //* user schema
 const userSchema = new mongoose.Schema(
   {
+    //* full_name
     full_name: {
       type: String,
-      required: true,
+      required: [true, "full name is required"],
+      minLength: 3,
       trim: true,
     },
 
+    //* email
     email: {
       type: String,
-      required: true,
-      unique: true,
+      required: [true, "email is required"],
+      unique: [true, "user already exists"],
       lowercase: true,
       trim: true,
     },
 
+   // * password
     password: {
       type: String,
-      required: true,
+      required: [true, "password is required"],
     },
 
+     //* role
     role: {
       type: String,
-      enum: ["user", "admin"],
-      default: "user",
+      enum: ["USER", "ADMIN"],
+      default: "USER",
     },
 
     profile_image: {
