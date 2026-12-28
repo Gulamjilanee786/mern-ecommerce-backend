@@ -13,7 +13,7 @@ const categorySchema = new mongoose.Schema(
         },
 
         description: {
-            types: String,
+            type: String,
             default: null,
 
         },
@@ -28,7 +28,7 @@ const categorySchema = new mongoose.Schema(
 );
 
 //* category model
-const category = mongoose.model("category", categorySchema);
+const Category = mongoose.model("category", categorySchema);
 
 export default Category;
 
