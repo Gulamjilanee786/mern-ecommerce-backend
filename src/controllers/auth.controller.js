@@ -24,7 +24,6 @@ export const register = async (req, res, next) => {
       error.status = "fail";
       throw error;
     }
-
     //* create user instance
     const user = new User({ full_name, email, phone });
 
