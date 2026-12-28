@@ -20,36 +20,41 @@ const userSchema = new mongoose.Schema(
       unique: [true, "user already exists"],
       lowercase: true,
       trim: true,
+      match: [
+        /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
+        "invalid email format",
+      ],
     },
 
-   // * password
+    // * password
     password: {
       type: String,
       required: [true, "password is required"],
     },
 
-     //* role
+    //* role
     role: {
       type: String,
       enum: ["USER", "ADMIN"],
       default: "USER",
     },
 
+    //* profile image
     profile_image: {
       type: String,
       default: null,
     },
 
+    //* phone
     phone: {
       type: String,
       required: true,
       unique: true,
     },
   },
-  { timestamps: true }
+  { timestamps: true },
 );
 
 //* user model
 const user = mongoose.model("user", userSchema);
-
 export default user;

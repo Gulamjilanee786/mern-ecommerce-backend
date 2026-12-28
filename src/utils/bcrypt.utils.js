@@ -16,4 +16,14 @@ export const hashPassword = async (password) => {
 
 
  //* compare password
+  export const comparePassword = async (
+    password,
+    hash) => {
+    try {
+        return  await bcrypt.compare(password, hash);
+    } catch (error) {
+        console.error(error);
+        throw error;
+    }
+};
  

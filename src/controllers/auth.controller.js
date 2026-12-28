@@ -48,6 +48,10 @@ export const register = async (req, res, next) => {
 
 //* login
 
+//* compare password
+const is 
+
+
 //* get profile
 
 //* change password
