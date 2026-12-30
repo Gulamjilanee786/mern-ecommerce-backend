@@ -9,17 +9,19 @@ const brandSchema = new mongoose.Schema(
     //* name
     name: {
       type: String,
-      required: true,
+     required: [true,"name is required"],
       unique: true,
       trim: true,
     },
     description: {
       type: String,
+      required: [true,"description is required"],
       default: null,
     },
 
-    image: {
+    logo: {
       type: String,
+      required: [true,"logo is required"],
       default: null,
     },
   },

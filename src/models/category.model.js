@@ -7,19 +7,21 @@ const categorySchema = new mongoose.Schema(
     {
         name: {
             type: String,
-            required: true,
+            required: [true,"name is required"],
             unique: true,
             trim: true,
         },
 
         description: {
             type: String,
+             required: [true,"description is required"],
             default: null,
 
         },
 
         image: {
             type: String,
+            required: [true,"image is required"],
             default: null,
         },
 
