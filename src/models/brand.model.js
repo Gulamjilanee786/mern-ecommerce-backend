@@ -1,34 +1,33 @@
-import mongoose from "mongoose";
+import { model, Schema } from "mongoose";
+// name , description , logo
 
-// name , description , image
-
-//* brand schema
-
-const brandSchema = new mongoose.Schema(
+const brandsSchema = new Schema(
   {
-    //* name
+    //name
     name: {
       type: String,
-     required: [true,"name is required"],
-      unique: true,
+      required: [true, "name is required"],
+      minLength: 2,
       trim: true,
     },
+
+    // description
     description: {
       type: String,
-      required: [true,"description is required"],
-      default: null,
+      required: [true, "description is required"],
+      minLength: 25,
+      trim: true,
     },
 
+    // image
     logo: {
       type: String,
-      required: [true,"logo is required"],
-      default: null,
+      required: [true, "logo is required"],
     },
   },
   { timestamps: true },
 );
 
-//* brand model
-const Brand = mongoose.model("brand", brandSchema);
-
-export default Brand;
+//*  brand model
+const Brands = new model("brand", brandsSchema);
+export default Brands;

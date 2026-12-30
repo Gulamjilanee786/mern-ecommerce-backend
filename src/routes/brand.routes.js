@@ -6,7 +6,6 @@ import {
   create,
   update,
   remove,
-  deleteById,
 } from "../controllers/brand.controller.js";
 
 const router = express.Router();
@@ -23,6 +22,5 @@ router.put("/:id", update);
 
 // DELETE
 router.delete("/", remove);
-router.delete("/:id", deleteById);
 
 export default router;

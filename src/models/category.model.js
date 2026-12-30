@@ -1,36 +1,33 @@
-import mongoose from "mongoose";
-
+import { model, Schema } from "mongoose";
 // name , description , image
 
-//* category schema
-const categorySchema = new mongoose.Schema(
-    {
-        name: {
-            type: String,
-            required: [true,"name is required"],
-            unique: true,
-            trim: true,
-        },
-
-        description: {
-            type: String,
-             required: [true,"description is required"],
-            default: null,
-
-        },
-
-        image: {
-            type: String,
-            required: [true,"image is required"],
-            default: null,
-        },
-
+const categorySchema = new Schema(
+  {
+    //name
+    name: {
+      type: String,
+      required: [true, "name is required"],
+      minLength: 2,
+      trim: true,
     },
-    { timestamps: true }
+
+    // description
+    description: {
+      type: String,
+      required: [true, "description is required"],
+      minLength: 25,
+      trim: true,
+    },
+
+    // image
+    image: {
+      type: String,
+      required: [true, "image is required"],
+    },
+  },
+  { timestamps: true },
 );
 
-//* category model
-const Category = mongoose.model("category", categorySchema);
-
+//*  category model
+const Category = new model("category", categorySchema);
 export default Category;
-

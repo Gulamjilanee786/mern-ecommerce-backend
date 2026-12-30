@@ -1,149 +1,116 @@
 import Brand from "../models/brand.model.js";
 
 //? GET: All brands
-export const getAll = async (req, res) => {
+export const getAll = async (req, res, next) => {
   try {
     const brands = await Brand.find({});
 
+    //* success response
     res.status(200).json({
       message: "all brands fetched successfully",
       data: brands,
+      status: "success",
     });
   } catch (error) {
-    res.status(500).json({
-      message: error?.message ?? "something went wrong",
-      data: null,
-    });
+    next(error);
   }
 };
 
 //? GET: Brand by ID
-export const getById = async (req, res) => {
+export const getById = async (req, res, next) => {
   try {
     const { id } = req.params;
 
-    const brand = await Brand.findById(id);
+    const brand = await Brand.findById({ _id: id });
 
     if (!brand) {
-      return res.status(404).json({
-        message: "brand not found",
-        data: null,
-      });
+      throw new CustomError(`brand:${id} not found`, 404);
     }
-
+    //* success response
     res.status(200).json({
       message: `brand by id: ${id} fetched successfully`,
       data: brand,
+      status: "success",
     });
   } catch (error) {
-    res.status(500).json({
-      message: error?.message ?? "something went wrong",
-      data: null,
-    });
+    next(error);
   }
 };
 
 //? POST: Create brand
-export const create = async (req, res) => {
+export const create = async (req, res, next) => {
   try {
-    const { name } = req.body;
+    const { name, description } = req.body;
 
-    if (!name || !name.trim()) {
-      return res.status(400).json({
-        message: "brand name is required",
-        data: null,
-      });
-    }
+    if (!name) throw new CustomError("name is required", 400);
+    if (!description) throw new CustomError("description is required", 400);
 
-    const brand = await Brand.create({
-      name: name.trim(),
-    });
+    const category = new Brand({ name, description });
+
+    //* save  brand
+    await Brand.save();
 
     res.status(201).json({
       message: "brand created successfully",
-      data: brand,
+      data: Brand,
+      status: "success",
     });
   } catch (error) {
-    res.status(500).json({
-      message: error?.message ?? "something went wrong",
-      data: null,
-    });
+    next(error);
   }
 };
 
 //? PUT: Update brand
-export const update = async (req, res) => {
+export const update = async (req, res, next) => {
   try {
     const { id } = req.params;
     const { name } = req.body;
 
-    const brand = await Brand.findByIdAndUpdate(
-      id,
-      { name },
-      {
-        returnDocument: "after",
-        runValidators: true,
-      }
-    );
+    const brand = await Brand.findByOne({ _id: id });
 
     if (!brand) {
-      return res.status(404).json({
-        message: "brand not found",
-        data: null,
-      });
+      throw new CustomError(`brand:${id} not found`, 404);
     }
+    if (name) brand.name = name;
+    if (description) brand.description = description;
 
+    //* save  category
+    await Brand.save();
+
+    //* success response
     res.status(200).json({
       message: `brand id: ${id} updated successfully`,
       data: brand,
+      status: "success",
     });
   } catch (error) {
-    res.status(500).json({
-      message: error?.message ?? "something went wrong",
-      data: null,
-    });
+    next(error);
   }
 };
 
 //? DELETE: All brands
-export const remove = async (req, res) => {
-  try {
-    const result = await Brand.deleteMany({});
-
-    res.status(200).json({
-      message: "all brands deleted successfully",
-      data: result,
-    });
-  } catch (error) {
-    res.status(500).json({
-      message: error?.message ?? "something went wrong",
-      data: null,
-    });
-  }
-};
-
-//? DELETE: Brand by ID
-export const deleteById = async (req, res) => {
+export const remove = async (req, res, next) => {
   try {
     const { id } = req.params;
 
-    const brand = await Brand.findByIdAndDelete(id);
+    const category = await Category.findOne({ _id: id });
 
-    if (!brand) {
-      return res.status(404).json({
-        message: "brand not found",
-        data: null,
-      });
+    if (!category) {
+      throw new CustomError(`category:${id} not found`, 404);
     }
 
+    //todo: delete category image
+
+    //* delete
+    await Brand.deleteOne();
+
+    //* success response
     res.status(200).json({
-      message: `brand id: ${id} deleted successfully`,
-      data: null,
+      message: `brand:${id} fetched`,
+      data: Brand,
+      status: "success",
     });
   } catch (error) {
-    res.status(500).json({
-      message: error?.message ?? "something went wrong",
-      data: null,
-    });
+    next(error);
   }
 };

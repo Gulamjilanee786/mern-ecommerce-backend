@@ -3,28 +3,26 @@ import express from "express";
 import {
   getAll,
   getById,
-  getActive,
   create,
   update,
   remove,
-  deleteById,
 } from "../controllers/category.controller.js";
 
 const router = express.Router();
 
-// GET
+//* get all
 router.get("/", getAll);
-router.get("/active", getActive);
+
+//* get by id
 router.get("/:id", getById);
 
-// POST
+//* create
 router.post("/", create);
 
-// PUT
+//* update
 router.put("/:id", update);
 
-// DELETE
+//* delete
 router.delete("/", remove);
-router.delete("/:id", deleteById);
 
 export default router;
