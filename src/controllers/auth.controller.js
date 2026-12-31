@@ -6,12 +6,10 @@ import { comparePassword, hashPassword } from "../utils/bcrypt.util.js";
 export const register = async (req, res, next) => {
   try {
     const { full_name, email, password, phone } = req.body;
+    const file = req.file;
 
+    console.log(file);
     if (!full_name) {
-      //   const error = new Error("full name is required");
-      //   error.statusCode = 400;
-      //   error.status = "fail";
-      //   throw error;
       throw new CustomError("full name is required", 400);
     }
     if (!email) {
@@ -30,6 +28,9 @@ export const register = async (req, res, next) => {
     user.password = hash;
 
     //todo upload profile image
+    if (file) {
+      user.profile_image = file.path;
+    }
 
     //* save user
     await user.save();

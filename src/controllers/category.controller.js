@@ -43,9 +43,11 @@ export const getById = async (req, res, next) => {
 export const create = async (req, res, next) => {
   try {
     const { name, description } = req.body;
+    const file = req.file;
 
     if (!name) throw new CustomError("name is required", 400);
     if (!description) throw new CustomError("description is required", 400);
+    if (!file) throw new CustomError("image is required", 400);
 
     const category = new Category({
       name,
@@ -53,6 +55,7 @@ export const create = async (req, res, next) => {
     });
 
     //todo: upload image
+    category.image = file.path;
 
     //* save  category
     await category.save();
@@ -73,6 +76,7 @@ export const update = async (req, res, next) => {
   try {
     const { id } = req.params;
     const { name, description } = req.body;
+    const file = req.file;
 
     const category = await Category.findOne({
       _id: id,
@@ -84,6 +88,9 @@ export const update = async (req, res, next) => {
 
     if (name) category.name = name;
     if (description) category.description = description;
+    if (file) {
+      category.image = file.path;
+    }
 
     //todo: update image
 
