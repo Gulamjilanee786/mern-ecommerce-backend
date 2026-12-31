@@ -12,6 +12,7 @@ const app = express();
 
 //* using middlewares
 app.use(express.json());
+app.use("/api/v1/uploads", express.static("uploads/"));
 
 //* ping route
 app.get("/", (_, res) => {
